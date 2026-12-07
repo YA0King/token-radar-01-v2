@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — 198 pre-token protocols, ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Every protocol in the sealed snapshot that records no token, ranked by what its launch would be worth &mdash; and what to do about it before then.</p>
+    <p class="sub small" id="snapLine">Snapshot loading&hellip;</p>
+  </div>
+  <div class="topcard" id="topCard"></div>
+</header>
+
+<section class="strip" id="strip" aria-label="Coverage"></section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search name or slug&hellip;" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="lane" aria-label="Lane">
+    <option value="">All lanes</option>
+    <option value="watchlist">Watchlist (house 40)</option>
+    <option value="below-floor">Below the $50m floor</option>
+  </select>
+  <select id="verdict" aria-label="Farm verdict">
+    <option value="">Any verdict</option>
+    <option value="FARM">FARM</option>
+    <option value="THIN">THIN</option>
+    <option value="SKIP">SKIP</option>
+  </select>
+  <select id="sort" aria-label="Sort by">
+    <option value="value">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="odds">Sort: launch odds</option>
+    <option value="net">Sort: farm net / hour</option>
+    <option value="growth">Sort: 7-day growth</option>
+  </select>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <section class="boardwrap">
+    <table class="board" id="board">
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th>TVL</th><th>7d</th>
+        <th>Odds</th><th>Implied value</th><th>Farm</th><th></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="hint">Click a row for the detail view. Tick two rows to compare them below.</p>
+  </section>
+
+  <section class="detail" id="detail" aria-label="Protocol detail"></section>
+
+  <section class="compare" id="compare" aria-label="Compare"></section>
+
+  <section class="method" id="method" aria-label="Methodology"></section>
+
+  <section class="audit" id="audit" aria-label="Audit"></section>
+</main>
+
+<footer>
+  <p>Values are estimates from the snapshot&rsquo;s own figures, in traded market-cap terms &mdash; not prices, not advice, and not a prediction that a token will launch. A protocol &ldquo;records no token&rdquo; means its DefiLlama record carries none; it may still have one the record does not carry. Built for make.fun&rsquo;s token-radar-01 bounty; the program that made this page is <code>main.ts</code> in the repository.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
